@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Workshop illustration: a mechanic with a wrench at a car raised on a two-post lift, a brake disc, a tool trolley, stacked tyres and hanging lamps">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1e35"/>
+      <stop offset=".45" stop-color="#1a3a5f"/>
+      <stop offset="1" stop-color="#132844"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3d60"/>
+      <stop offset=".55" stop-color="#0e2038"/>
+      <stop offset="1" stop-color="#070f1b"/>
+    </linearGradient>
+    <linearGradient id="body" x1=".1" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#a8d0f0"/>
+      <stop offset=".3" stop-color="#5d95c9"/>
+      <stop offset=".7" stop-color="#346a9e"/>
+      <stop offset="1" stop-color="#1e4569"/>
+    </linearGradient>
+    <linearGradient id="bodyTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe6ff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#8ec0ea" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3f4ff" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#8fc0e8" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#2b587f" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="steelV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7c9db"/>
+      <stop offset=".45" stop-color="#7791ab"/>
+      <stop offset="1" stop-color="#31465f"/>
+    </linearGradient>
+    <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a506b"/>
+      <stop offset=".3" stop-color="#93a9c0"/>
+      <stop offset=".55" stop-color="#c3d3e2"/>
+      <stop offset=".85" stop-color="#5c748e"/>
+      <stop offset="1" stop-color="#2b3e55"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82d6"/>
+      <stop offset="1" stop-color="#1d4373"/>
+    </linearGradient>
+    <linearGradient id="trolley" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2544c"/>
+      <stop offset="1" stop-color="#8a2a26"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7ecff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#d7ecff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#eaf6ff" stop-opacity=".7"/>
+      <stop offset=".4" stop-color="#a9d3f7" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a9d3f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="carGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#5aa4ea" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#5aa4ea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="52%" cy="42%" r="70%">
+      <stop offset=".5" stop-color="#04080f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04080f" stop-opacity=".62"/>
+    </radialGradient>
+    <filter id="blur18" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur7" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+
+  <!-- wall -->
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <ellipse cx="900" cy="380" rx="560" ry="340" fill="url(#carGlow)"/>
+  <ellipse cx="880" cy="300" rx="430" ry="250" fill="#2f6fae" opacity=".18" filter="url(#blur18)"/>
+
+  <!-- faint blueprint grid -->
+  <g stroke="#9dc2ea" stroke-opacity=".06" stroke-width="1">
+    <path d="M0 110h1600M0 240h1600M0 370h1600M0 500h1600M0 630h1600"/>
+    <path d="M200 0v700M400 0v700M600 0v700M800 0v700M1000 0v700M1200 0v700M1400 0v700"/>
+  </g>
+
+  <!-- pegboard with tools, left wall (sits behind the headline) -->
+  <g opacity=".5">
+    <rect x="110" y="150" width="300" height="200" rx="10" fill="#0f2038" stroke="#2c4a6e" stroke-opacity=".8"/>
+    <g stroke="#4a6b8f" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M155 190v46"/><path d="M200 188v42"/><path d="M245 192v36"/><path d="M290 186v48"/><path d="M335 190v40"/><path d="M378 194v32"/>
+    </g>
+    <g fill="#5a7fa6">
+      <circle cx="155" cy="242" r="7"/><circle cx="200" cy="236" r="7"/><circle cx="245" cy="234" r="7"/>
+      <circle cx="290" cy="240" r="7"/><circle cx="335" cy="236" r="7"/><circle cx="378" cy="232" r="7"/>
+    </g>
+    <g stroke="#4a6b8f" stroke-width="5" fill="none">
+      <path d="M145 296h250"/><path d="M165 296v30l14 8v26"/><path d="M300 296v24a18 18 0 0 0 36 0v-24"/>
+    </g>
+  </g>
+
+  <!-- floor -->
+  <rect x="0" y="700" width="1600" height="200" fill="url(#floor)"/>
+  <path d="M0 700h1600v2H0z" fill="#3d5f86" opacity=".55"/>
+  <g stroke="#8fb6e6" stroke-opacity=".09" stroke-width="1.5">
+    <path d="M-160 900 620 700M180 900 700 700M560 900 790 700M940 900 880 700M1320 900 970 700M1700 900 1060 700"/>
+  </g>
+  <ellipse cx="880" cy="726" rx="430" ry="44" fill="#081524" opacity=".9" filter="url(#blur18)"/>
+
+  <!-- hanging lamps -->
+  <g>
+    <path d="M780 0v84M1010 0v84" stroke="#33506f" stroke-width="4"/>
+    <path d="M746 84c0-26 34-34 34-34s34 8 34 34z" fill="#1e3450" stroke="#4d6d8f" stroke-width="2"/>
+    <path d="M976 84c0-26 34-34 34-34s34 8 34 34z" fill="#1e3450" stroke="#4d6d8f" stroke-width="2"/>
+    <ellipse cx="780" cy="90" rx="26" ry="7" fill="#fff6e6"/>
+    <ellipse cx="1010" cy="90" rx="26" ry="7" fill="#fff6e6"/>
+    <ellipse cx="780" cy="96" rx="190" ry="140" fill="url(#lampGlow)"/>
+    <ellipse cx="1010" cy="96" rx="190" ry="140" fill="url(#lampGlow)"/>
+    <path d="M740 90 660 690h240L816 90z" fill="url(#beam)"/>
+    <path d="M970 90 890 690h240L1046 90z" fill="url(#beam)"/>
+    <path d="M760 90 700 690h160L820 90z" fill="#ffe6bd" opacity=".1"/>
+    <path d="M990 90 930 690h160L1050 90z" fill="#ffe6bd" opacity=".1"/>
+    <ellipse cx="780" cy="700" rx="150" ry="26" fill="#ffe0b0" opacity=".12" filter="url(#blur18)"/>
+    <ellipse cx="1010" cy="700" rx="150" ry="26" fill="#ffe0b0" opacity=".12" filter="url(#blur18)"/>
+  </g>
+
+  <!-- two-post lift -->
+  <g>
+    <rect x="556" y="168" width="40" height="540" rx="6" fill="url(#steelV)"/>
+    <rect x="1124" y="168" width="40" height="540" rx="6" fill="url(#steelV)"/>
+    <rect x="552" y="152" width="636" height="22" rx="8" fill="url(#steelH)"/>
+    <rect x="556" y="168" width="40" height="22" fill="#cdd9e5"/>
+    <rect x="1124" y="168" width="40" height="22" fill="#cdd9e5"/>
+    <g fill="#a9bccd">
+      <rect x="540" y="452" width="72" height="15" rx="5"/>
+      <rect x="1108" y="452" width="72" height="15" rx="5"/>
+      <rect x="540" y="494" width="72" height="15" rx="5"/>
+      <rect x="1108" y="494" width="72" height="15" rx="5"/>
+    </g>
+    <circle cx="576" cy="300" r="11" fill="#0f2038" stroke="#93a9c0" stroke-width="3"/>
+    <circle cx="1144" cy="300" r="11" fill="#0f2038" stroke="#93a9c0" stroke-width="3"/>
+  </g>
+
+  <!-- car raised on the lift, facing right -->
+  <g>
+    <ellipse cx="880" cy="540" rx="330" ry="140" fill="url(#carGlow)"/>
+    <ellipse cx="880" cy="694" rx="290" ry="26" fill="#04080f" opacity=".6" filter="url(#blur7)"/>
+
+    <!-- wheels -->
+    <g>
+      <circle cx="706" cy="556" r="48" fill="#0b1524"/>
+      <circle cx="706" cy="556" r="48" fill="none" stroke="#2c4560" stroke-width="3"/>
+      <circle cx="706" cy="556" r="25" fill="#a4b8ca"/>
+      <circle cx="706" cy="556" r="9" fill="#3d5470"/>
+      <circle cx="1054" cy="556" r="48" fill="#0b1524"/>
+      <circle cx="1054" cy="556" r="48" fill="none" stroke="#2c4560" stroke-width="3"/>
+      <circle cx="1054" cy="556" r="25" fill="#a4b8ca"/>
+      <circle cx="1054" cy="556" r="9" fill="#3d5470"/>
+    </g>
+
+    <!-- body -->
+    <path d="M618 508c-3-27 13-42 44-46l62-7c24-30 52-46 94-48l154-2c42-1 70 15 92 47l58 10c29 5 43 20 41 45l-3 18c-2 11-11 17-24 17H630c-15 0-23-8-25-19z" fill="url(#body)"/>
+    <path d="M618 508c-3-27 13-42 44-46l62-7c24-30 52-46 94-48l154-2c42-1 70 15 92 47l58 10c29 5 43 20 41 45z" fill="url(#bodyTop)" opacity=".5"/>
+
+    <!-- glass -->
+    <path d="M756 454c20-24 43-36 78-38h92v58H742z" fill="url(#glass)"/>
+    <path d="M942 416h58c34 1 56 13 73 38h-131z" fill="url(#glass)"/>
+    <path d="M942 416v58" stroke="#1a3a5b" stroke-width="4" opacity=".85"/>
+
+    <!-- specular highlights -->
+    <path d="M762 452c18-20 40-30 70-31l150-2c30 0 52 8 70 26" stroke="#f0f9ff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
+    <path d="M1060 452c16 4 30 12 40 24" stroke="#f0f9ff" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>
+
+    <!-- shoulder highlight -->
+    <path d="M640 466c30-22 96-32 176-32h176c56 0 104 12 138 32" stroke="#dff0ff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+
+    <!-- panel lines -->
+    <path d="M716 470h352" stroke="#14304c" stroke-width="2.5" opacity=".4"/>
+    <path d="M868 478v56M960 474v58" stroke="#14304c" stroke-width="2" opacity=".32"/>
+
+    <!-- lights -->
+    <path d="M1098 490l32 6c6 1 8 5 8 11s-4 9-9 9h-31z" fill="#eaf6ff"/>
+    <path d="M1098 490l32 6c6 1 8 5 8 11s-4 9-9 9h-31z" fill="#bfe0ff" filter="url(#blur7)"/>
+    <path d="M626 496h30v16h-30z" fill="#e8796a" opacity=".9"/>
+
+    <!-- handles, mirror, sill -->
+    <rect x="888" y="496" width="32" height="6" rx="3" fill="#12304c" opacity=".55"/>
+    <rect x="824" y="490" width="30" height="6" rx="3" fill="#12304c" opacity=".45"/>
+    <path d="M892 456l28-6 5 11-28 6z" fill="#35618c"/>
+    <path d="M656 566h404v9H656z" fill="#0e2438" opacity=".75"/>
+
+    <!-- arches -->
+    <path d="M990 578a62 62 0 0 1 124 0" fill="none" stroke="#bcdcf7" stroke-width="3.5" opacity=".4"/>
+    <path d="M644 578a62 62 0 0 1 124 0" fill="none" stroke="#bcdcf7" stroke-width="3.5" opacity=".25"/>
+  </g>
+
+  <!-- brake disc off the car, on the floor -->
+  <g transform="translate(1004 654)">
+    <ellipse cx="0" cy="38" rx="52" ry="10" fill="#04080f" opacity=".65"/>
+    <circle cx="0" cy="0" r="48" fill="#6d849c" stroke="#b3c6d8" stroke-width="3"/>
+    <circle cx="0" cy="0" r="30" fill="#4a6178"/>
+    <circle cx="0" cy="0" r="12" fill="#b3c6d8"/>
+    <g fill="#2f4359">
+      <circle cx="0" cy="-21" r="3.6"/><circle cx="18" cy="-11" r="3.6"/><circle cx="18" cy="11" r="3.6"/>
+      <circle cx="0" cy="21" r="3.6"/><circle cx="-18" cy="11" r="3.6"/><circle cx="-18" cy="-11" r="3.6"/>
+    </g>
+    <path d="M-48 0a48 48 0 0 1 96 0" fill="none" stroke="#e2eefa" stroke-width="2" opacity=".45"/>
+  </g>
+
+  <!-- mechanic at the front wheel -->
+  <g transform="translate(34 18)">
+    <ellipse cx="1252" cy="700" rx="62" ry="11" fill="#04080f" opacity=".7"/>
+    <!-- legs -->
+    <path d="M1232 606v82M1268 606v82" stroke="#1d4574" stroke-width="25" stroke-linecap="round"/>
+    <path d="M1220 690h32M1256 690h32" stroke="#0c1626" stroke-width="14" stroke-linecap="round"/>
+    <!-- torso -->
+    <path d="M1250 470c-25 0-41 16-43 39l-6 92h98l-6-92c-2-23-18-39-43-39z" fill="url(#suit)"/>
+    <path d="M1250 470c-25 0-41 16-43 39l-6 92h98l-6-92c-2-23-18-39-43-39z" fill="none" stroke="#12365c" stroke-width="2.5"/>
+    <path d="M1250 484v114" stroke="#12365c" stroke-width="2.5" opacity=".8"/>
+    <rect x="1262" y="504" width="22" height="17" rx="4" fill="#12365c" opacity=".5"/>
+    <!-- raised arm + wrench -->
+    <path d="M1218 502 1160 470" stroke="url(#suit)" stroke-width="21" stroke-linecap="round"/>
+    <circle cx="1156" cy="468" r="12" fill="#c08b60"/>
+    <g stroke="#d3e2f1" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M1152 464 1108 434"/>
+    </g>
+    <circle cx="1100" cy="428" r="11" fill="none" stroke="#d3e2f1" stroke-width="7"/>
+    <!-- hand on hip -->
+    <path d="M1290 508 1310 588" stroke="url(#suit)" stroke-width="19" stroke-linecap="round"/>
+    <circle cx="1312" cy="592" r="11" fill="#c08b60"/>
+    <!-- head, hair, beard -->
+    <circle cx="1252" cy="440" r="29" fill="#c08b60"/>
+    <path d="M1223 436c0-23 13-37 29-37s29 14 29 37c-6-12-17-17-29-17s-23 5-29 17z" fill="#1b1c26"/>
+    <path d="M1229 456c6 13 15 21 23 21s17-8 23-21c-6 10-14 13-23 13s-17-3-23-13z" fill="#1b1c26" opacity=".9"/>
+    <circle cx="1242" cy="438" r="2.5" fill="#151822"/>
+    <circle cx="1264" cy="438" r="2.5" fill="#151822"/>
+    <path d="M1245 456c4 3 11 3 15 0" stroke="#8f5f3d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- shoulder rim light -->
+    <path d="M1208 480c10-8 22-11 34-11" stroke="#9ecbf5" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+  </g>
+
+  <!-- tool trolley -->
+  <g>
+    <rect x="1348" y="556" width="140" height="138" rx="10" fill="url(#trolley)"/>
+    <rect x="1348" y="556" width="140" height="14" rx="7" fill="#e6eef7" opacity=".6"/>
+    <g stroke="#571a17" stroke-width="4" opacity=".65">
+      <path d="M1360 596h116M1360 636h116M1360 674h116"/>
+    </g>
+    <g fill="#dbe6f1">
+      <rect x="1402" y="578" width="32" height="6" rx="3"/>
+      <rect x="1402" y="618" width="32" height="6" rx="3"/>
+      <rect x="1402" y="656" width="32" height="6" rx="3"/>
+    </g>
+    <circle cx="1376" cy="702" r="11" fill="#0c1626" stroke="#93a9c0" stroke-width="3"/>
+    <circle cx="1462" cy="702" r="11" fill="#0c1626" stroke="#93a9c0" stroke-width="3"/>
+    <g stroke="#b9cadb" stroke-width="7" stroke-linecap="round">
+      <path d="M1368 552v-30"/><path d="M1392 552v-42"/><path d="M1416 552v-26"/>
+    </g>
+    <circle cx="1392" cy="504" r="9" fill="none" stroke="#b9cadb" stroke-width="6"/>
+  </g>
+
+  <!-- stacked tyres -->
+  <g>
+    <g fill="#101d2f" stroke="#31465f" stroke-width="3">
+      <ellipse cx="1540" cy="686" rx="54" ry="22"/>
+      <ellipse cx="1540" cy="646" rx="54" ry="22"/>
+      <ellipse cx="1540" cy="606" rx="54" ry="22"/>
+    </g>
+    <g fill="#20334a">
+      <ellipse cx="1540" cy="679" rx="24" ry="8"/>
+      <ellipse cx="1540" cy="639" rx="24" ry="8"/>
+      <ellipse cx="1540" cy="599" rx="24" ry="8"/>
+    </g>
+  </g>
+
+  <!-- inspection lamp on a stand -->
+  <g>
+    <path d="M486 700v-84" stroke="#4d6d8f" stroke-width="6"/>
+    <path d="M456 700h60" stroke="#4d6d8f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M466 616h40l10 24h-60z" fill="#1e3450" stroke="#4d6d8f" stroke-width="2"/>
+    <ellipse cx="486" cy="642" rx="17" ry="6" fill="#f2f9ff" opacity=".9"/>
+    <ellipse cx="486" cy="648" rx="64" ry="54" fill="url(#lampGlow)" opacity=".65"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#vig)"/>
+</svg>

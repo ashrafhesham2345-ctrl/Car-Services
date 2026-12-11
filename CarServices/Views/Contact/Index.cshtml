@@ -1,0 +1,215 @@
+@model CarServices.ViewModels.ContactVm
+@functions {
+    string err(string key) => ViewData.ModelState.TryGetValue(key, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : "";
+    string bad(string key) => err(key) == "" ? "" : "is-invalid";
+}
+@{
+    ViewData["Title"] = "Contact | Car Services";
+    ViewData["Description"] = "Call, message on WhatsApp or visit us in Belqas or Aga, Dakahlia. Open daily 9 AM to 10 PM.";
+    ViewData["Active"] = "contact";
+    ViewData["BodyClass"] = "inner";
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1>Talk to the workshop</h1>
+    <p>Two branches in Dakahlia, open every day. Call, message on WhatsApp, or come in and we will look at the car.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="card-contact">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.4 4A2 2 0 0 1 3.4 2h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.7a15.8 15.8 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.9 2.1z"/></svg></div>
+          <h3>Call us</h3>
+          <ul>
+            <li><a href="tel:+201067395954">0106 739 5954</a></li>
+            <li><a href="tel:+201096471803">0109 647 1803</a></li>
+            <li>Daily 9 AM to 10 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal" style="--d:80ms">
+        <div class="card-contact">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.9-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></div>
+          <h3>WhatsApp</h3>
+          <ul>
+            <li>Send your car details and the service you need.</li>
+            <li><a href="https://wa.me/201067395954" target="_blank" rel="noopener">Message 0106 739 5954</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal" style="--d:160ms">
+        <div class="card-contact">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.8"/></svg></div>
+          <h3>Locations</h3>
+          <ul>
+            <li>Belqas, Dakahlia</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Belqas%20Dakahlia" target="_blank" rel="noopener">Open Belqas on the map</a></li>
+            <li>Aga, Dakahlia</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Aga%20Dakahlia" target="_blank" rel="noopener">Open Aga on the map</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal" style="--d:240ms">
+        <div class="card-contact">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg></div>
+          <h3>Opening hours</h3>
+          <ul>
+            <li>Every day, 9 AM to 10 PM</li>
+            <li>No closing day</li>
+            <li>Last booking slot starts at 4 PM</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section-tight section-soft">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="section-head mb-4 reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions people ask</h2>
+        </div>
+
+        <div class="accordion reveal" id="acc">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q1h">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">
+                Is there a warranty on the work?
+              </button>
+            </h2>
+            <div id="q1" class="accordion-collapse collapse show" aria-labelledby="q1h" data-bs-parent="#acc">
+              <div class="accordion-body">
+                Yes. Workmanship is covered for 30 days from the day of the job, and parts keep the warranty of the brand we fit. Keep the invoice and call us if something does not feel right.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q2h">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">
+                How long does the inspection take?
+              </button>
+            </h2>
+            <div id="q2" class="accordion-collapse collapse" aria-labelledby="q2h" data-bs-parent="#acc">
+              <div class="accordion-body">
+                The 60-point inspection takes about an hour, and you get the written report before you leave. An oil change is usually done in 30 to 45 minutes.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q3h">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">
+                Can I cancel or move a booking?
+              </button>
+            </h2>
+            <div id="q3" class="accordion-collapse collapse" aria-labelledby="q3h" data-bs-parent="#acc">
+              <div class="accordion-body">
+                Yes, at no cost. Call or send a WhatsApp message with your name and the booking date, and we move you to another slot. Nothing is paid online, so there is nothing to refund.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q4h">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4" aria-expanded="false" aria-controls="q4">
+                Do you use original parts?
+              </button>
+            </h2>
+            <div id="q4" class="accordion-collapse collapse" aria-labelledby="q4h" data-bs-parent="#acc">
+              <div class="accordion-body">
+                Original parts are available on request for every job. We tell you the part price and get your approval before fitting anything. If you prefer a cheaper alternative, we say what it is and you decide.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-5 reveal">
+          <a class="btn btn-brand" asp-controller="Booking" asp-action="Index">Book a service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="message">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="section-head mb-4 reveal">
+          <p class="eyebrow">Message</p>
+          <h2>Send us a message</h2>
+          <p>Write what the car is doing and leave a number. The message is saved on our server and we call you back.</p>
+        </div>
+
+        @if (TempData["ContactOk"] is string okName)
+        {
+          <div class="notice reveal" style="margin-bottom:28px">
+            <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h3>Thanks, @okName</h3>
+            <p>Your message is saved. We read it in the workshop and call you back on the number you left.</p>
+          </div>
+        }
+
+        <div class="panel reveal">
+          <h3><span class="step">3</span>Your message</h3>
+
+          <form id="contactForm" asp-controller="Contact" asp-action="Send" method="post" novalidate>
+            <div class="row g-3">
+
+              <div class="col-md-6 field">
+                <label class="form-label" asp-for="Name">Your name</label>
+                <input class="form-control @bad("Name")" asp-for="Name" id="ctName" data-check="name" autocomplete="name" placeholder="Your full name">
+                <div class="invalid-feedback @(err("Name") == "" ? "" : "d-block")">@err("Name")</div>
+              </div>
+
+              <div class="col-md-6 field">
+                <label class="form-label" asp-for="Email">Email</label>
+                <input class="form-control @bad("Email")" asp-for="Email" id="ctEmail" type="email" data-check="email" autocomplete="email" placeholder="name@@example.com">
+                <div class="invalid-feedback @(err("Email") == "" ? "" : "d-block")">@err("Email")</div>
+              </div>
+
+              <div class="col-md-6 field">
+                <label class="form-label" asp-for="Phone">Mobile (optional)</label>
+                <input class="form-control @bad("Phone")" asp-for="Phone" id="ctPhone" type="tel" data-check="phone" autocomplete="tel" placeholder="01xxxxxxxxx">
+                <div class="invalid-feedback @(err("Phone") == "" ? "" : "d-block")">@err("Phone")</div>
+              </div>
+
+              <div class="col-12 field">
+                <label class="form-label" asp-for="Message">Message</label>
+                <textarea class="form-control @bad("Message")" asp-for="Message" id="ctMsg" rows="5" data-check="msg" placeholder="Tell us the car model, the year and what it is doing."></textarea>
+                <div class="invalid-feedback @(err("Message") == "" ? "" : "d-block")">@err("Message")</div>
+              </div>
+
+              <div class="col-12 mt-2">
+                <button class="btn btn-brand btn-lg w-100" type="submit">Send message</button>
+                <p class="auth-note">We only use these details to answer you. Nothing is charged and nothing is shared.</p>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+

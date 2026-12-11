@@ -1,0 +1,110 @@
+@model List<CarServices.Models.Booking>?
+@{
+    ViewData["Title"] = "My bookings | Car Services";
+    ViewData["Description"] = "Your car maintenance bookings, newest first. The workshop calls you to confirm the slot.";
+    ViewData["Active"] = "bookings";
+    ViewData["BodyClass"] = "inner";
+
+    var phone = User.FindFirst("Phone")?.Value ?? "";
+    var count = Model?.Count ?? 0;
+}
+@functions {
+    string Code(int id) => "BK-" + id.ToString("D4");
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">My bookings</p>
+    <h1>Follow your booking</h1>
+    <p>Everything you have booked with your account, newest first. The workshop calls you to confirm the slot.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+
+@if (Model == null)
+{
+    <div id="bkGate" class="notice">
+      <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Log in to see your bookings</h3>
+      <p>Your bookings are kept with your account, so log in with the same email you booked with.</p>
+      <a class="btn btn-brand" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Bookings">Log in or create an account</a>
+    </div>
+}
+else
+{
+    <div id="bkWrap">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <p class="mb-0" style="font-size:.92rem;color:var(--muted)"><b style="color:var(--ink)" id="bkCount">@count @(count == 1 ? "booking" : "bookings")</b> saved in your account</p>
+            <a class="btn btn-brand btn-sm" asp-controller="Booking" asp-action="Index">Book another slot</a>
+          </div>
+
+          @if (count == 0)
+          {
+            <div class="bk-empty" id="bkEmpty">
+              <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></div>
+              <h3>No bookings yet</h3>
+              <p>When you confirm a booking it shows up here with its date, slot and estimate, and you can cancel it from the card.</p>
+              <a class="btn btn-brand" asp-controller="Booking" asp-action="Index">Book a service</a>
+            </div>
+          }
+          else
+          {
+            <div class="bk-list" id="bkList">
+              @foreach (var b in Model)
+              {
+                var cancelled = b.Status == "Cancelled";
+                <article class="bk-card reveal" data-id="@Code(b.Id)">
+                  <div>
+                    <div class="bk-top">
+                      <h3>@b.ItemName</h3>
+                      <span class="bk-status">@b.Status</span>
+                    </div>
+                    <p class="bk-note">
+                      @if (cancelled)
+                      {
+                        <text>This booking was cancelled. Nothing was charged.</text>
+                      }
+                      else
+                      {
+                        <text>The workshop calls you on @phone to confirm this slot.</text>
+                      }
+                    </p>
+                    <ul class="bk-meta">
+                      <li><span>Car</span><b>@b.CarBrand @b.CarYear</b></li>
+                      <li><span>Date</span><b>@b.BookingDate.ToString("ddd d MMM yyyy")</b></li>
+                      <li><span>Slot</span><b>@b.Slot</b></li>
+                      <li><span>Size</span><b>@b.CarSize</b></li>
+                      <li><span>Extras</span><b>@b.Extras</b></li>
+                    </ul>
+                  </div>
+                  <div class="bk-right">
+                    <div class="bk-price">@b.EstimatedPrice<small>EGP</small></div>
+                    <div class="bk-id">@Code(b.Id)</div>
+                    @if (!cancelled)
+                    {
+                      <form asp-controller="Bookings" asp-action="Cancel" method="post">
+                        <input type="hidden" name="id" value="@b.Id" />
+                        <button class="bk-cancel" type="submit" data-cancel>Cancel booking</button>
+                      </form>
+                    }
+                  </div>
+                </article>
+              }
+            </div>
+          }
+
+          <p class="small text-muted mt-4 mb-0">Bookings are stored in the workshop database under your account. Nothing is charged online, and cancelling here marks the booking as cancelled, so call the workshop if you want to move a slot.</p>
+
+        </div>
+      </div>
+    </div>
+}
+  </div>
+</section>

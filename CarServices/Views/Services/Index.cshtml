@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Services | Car Services";
+    ViewData["Description"] = "Six maintenance services with clear prices. Filter by engine, safety or comfort and book the slot that suits you.";
+    ViewData["Active"] = "services";
+    ViewData["BodyClass"] = "inner";
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">Services</p>
+    <h1>What we do in the workshop</h1>
+    <p>Six services, one price list. Filter by the part of the car you are worried about, then book the slot that suits you.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="svc-bar reveal">
+      <div id="filters" role="group" aria-label="Filter services">
+        <button class="filter-btn active" type="button" data-f="all" aria-pressed="true">All services <span class="n">6</span></button>
+        <button class="filter-btn" type="button" data-f="engine" aria-pressed="false">Engine <span class="n">2</span></button>
+        <button class="filter-btn" type="button" data-f="safety" aria-pressed="false">Safety <span class="n">2</span></button>
+        <button class="filter-btn" type="button" data-f="comfort" aria-pressed="false">Comfort <span class="n">2</span></button>
+      </div>
+      <div class="svc-sort">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="default">Recommended</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name">Name A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="svc-count" id="svcCount" aria-live="polite">Showing <b>6</b> of <b>6</b> services</p>
+
+    <div class="row g-4" id="svcGrid">
+      <div class="col-md-6 col-lg-4 reveal" data-c="engine" data-price="450" data-name="Oil & filter change">
+        <article class="card-svc">
+          <span class="tag">Engine</span>
+          <h3>Oil &amp; filter change</h3>
+          <p>New engine oil, a new oil filter, fluid top-up and a 15-point check around the engine bay.</p>
+          <div class="price">450 <small>EGP</small></div>
+          <div class="card-foot">
+            <a class="btn btn-outline-brand btn-sm" asp-controller="Booking" asp-action="Index" asp-route-svc="oil">Book this service</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-c="safety" data-price="600" data-name="Brake service" style="--d:80ms">
+        <article class="card-svc">
+          <span class="tag">Safety</span>
+          <h3>Brake service</h3>
+          <p>Brake pads and discs check, brake fluid level, caliper clean and a short road test.</p>
+          <div class="price">600 <small>EGP</small></div>
+          <div class="card-foot">
+            <a class="btn btn-outline-brand btn-sm" asp-controller="Booking" asp-action="Index" asp-route-svc="brake">Book this service</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-c="comfort" data-price="500" data-name="Car A/C service" style="--d:160ms">
+        <article class="card-svc">
+          <span class="tag">Comfort</span>
+          <h3>Car A/C service</h3>
+          <p>Gas level check, cabin filter clean and a cooling test at the vents before you pay.</p>
+          <div class="price">500 <small>EGP</small></div>
+          <div class="card-foot">
+            <a class="btn btn-outline-brand btn-sm" asp-controller="Booking" asp-action="Index" asp-route-svc="ac">Book this service</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-c="comfort" data-price="350" data-name="Electrical & battery" style="--d:80ms">
+        <article class="card-svc">
+          <span class="tag">Comfort</span>
+          <h3>Electrical &amp; battery</h3>
+          <p>Battery load test, alternator output check and a look at the main wiring and fuses.</p>
+          <div class="price">350 <small>EGP</small></div>
+          <div class="card-foot">
+            <a class="btn btn-outline-brand btn-sm" asp-controller="Booking" asp-action="Index" asp-route-svc="electrical">Book this service</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-c="safety" data-price="300" data-name="Tires & alignment" style="--d:160ms">
+        <article class="card-svc">
+          <span class="tag">Safety</span>
+          <h3>Tires &amp; alignment</h3>
+          <p>Tread and pressure check on all four tires, rotation and a wheel alignment reading.</p>
+          <div class="price">300 <small>EGP</small></div>
+          <div class="card-foot">
+            <a class="btn btn-outline-brand btn-sm" asp-controller="Booking" asp-action="Index" asp-route-svc="tires">Book this service</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-c="engine" data-price="250" data-name="Full 60-point inspection" style="--d:240ms">
+        <article class="card-svc">
+          <span class="tag">Engine</span>
+          <h3>Full 60-point inspection</h3>
+          <p>Sixty checkpoints from engine to suspension, with a written report you keep.</p>
+          <div class="price">250 <small>EGP</small></div>
+          <div class="card-foot">
+            <a class="btn btn-outline-brand btn-sm" asp-controller="Booking" asp-action="Index" asp-route-svc="inspection">Book this service</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <p class="text-center mt-5 small text-muted">All prices are estimates in Egyptian pounds and are confirmed after we inspect the car. Parts are charged separately.</p>
+  </div>
+</section>

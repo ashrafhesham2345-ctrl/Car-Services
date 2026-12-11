@@ -1,0 +1,66 @@
+@model CarServices.ViewModels.LoginVm
+@functions {
+    string err(string key) => ViewData.ModelState.TryGetValue(key, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : "";
+    string bad(string key) => err(key) == "" ? "" : "is-invalid";
+}
+@{
+    ViewData["Title"] = "Log in | Car Services";
+    ViewData["Description"] = "Log in to your Car Services account or create a new one to book a service online.";
+    ViewData["BodyClass"] = "inner";
+    var general = ViewData.ModelState[string.Empty]?.Errors.FirstOrDefault()?.ErrorMessage ?? "";
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">Account</p>
+    <h1>Log in to book</h1>
+    <p>One account keeps your name, email and mobile ready for every booking.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="auth-card">
+      <div class="panel">
+
+        <ul class="nav nav-pills auth-tabs" id="authTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <a class="nav-link active" asp-controller="Account" asp-action="Login">Log in</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" asp-controller="Account" asp-action="Register">Create account</a>
+          </li>
+        </ul>
+
+        <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+          <input type="hidden" asp-for="ReturnUrl" />
+
+          <div class="field mb-3">
+            <label class="form-label" asp-for="Email">Email</label>
+            <input class="form-control @bad("Email")" asp-for="Email" id="liEmail" type="email" data-check="email" autocomplete="email" placeholder="name@@example.com">
+            <div class="invalid-feedback @(err("Email") == "" ? "" : "d-block")">@err("Email")</div>
+          </div>
+
+          <div class="field mb-3">
+            <label class="form-label" asp-for="Password">Password</label>
+            <input class="form-control @bad("Password")" asp-for="Password" id="liPass" type="password" data-check="pass" autocomplete="current-password" placeholder="Your password">
+            <div class="invalid-feedback @(err("Password") == "" ? "" : "d-block")">@err("Password")</div>
+          </div>
+
+          @if (general != "")
+          {
+            <div class="form-error d-block" id="loginError">@general</div>
+          }
+
+          <button class="btn btn-brand w-100" type="submit">Log in</button>
+        </form>
+
+        <p class="auth-note">New here? Choose Create account above and the booking page opens as soon as you are done.</p>
+      </div>
+
+      <p class="auth-side">Demo project: the account is saved on the server in a SQLite database, and the password is stored hashed, never as plain text.</p>
+    </div>
+  </div>
+</section>

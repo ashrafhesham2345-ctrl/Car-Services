@@ -1,0 +1,61 @@
+@model CarServices.Models.Booking
+@{
+    ViewData["Title"] = "Booking received | Car Services";
+    ViewData["Description"] = "Your booking is saved. The workshop calls you to confirm the slot.";
+    ViewData["Active"] = "booking";
+    ViewData["BodyClass"] = "inner";
+
+    var phone = Model.User?.Phone ?? "";
+    var email = Model.User?.Email ?? "";
+    var wa = ViewBag.WhatsApp as string ?? "https://wa.me/201067395954";
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">Booking</p>
+    <h1>Booking received</h1>
+    <p>Your slot is saved. Nothing is charged online.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="notice reveal" style="margin-bottom:28px">
+          <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>Thank you, @Model.CustomerName</h3>
+          <p>We will call you on @phone to confirm your booking.</p>
+        </div>
+
+        <div class="panel reveal">
+          <h3><span class="step">2</span>What you booked</h3>
+
+          <ul class="bk-meta" style="margin-bottom:1.6rem">
+            <li><span>Booking</span><b>BK-@Model.Id.ToString("D4")</b></li>
+            <li><span>Service</span><b>@Model.ItemName</b></li>
+            <li><span>Car</span><b>@Model.CarBrand @Model.CarYear</b></li>
+            <li><span>Date</span><b>@Model.BookingDate.ToString("ddd d MMM yyyy")</b></li>
+            <li><span>Slot</span><b>@Model.Slot</b></li>
+            <li><span>Size</span><b>@Model.CarSize</b></li>
+            <li><span>Extras</span><b>@Model.Extras</b></li>
+            <li><span>Estimated price</span><b>@Model.EstimatedPrice EGP</b></li>
+            <li><span>Account</span><b>@email</b></li>
+          </ul>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-brand" href="@wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-outline-brand" asp-controller="Bookings" asp-action="Index">My bookings</a>
+            <a class="btn btn-outline-brand" asp-controller="Booking" asp-action="Index">Book another slot</a>
+          </div>
+
+          <p class="auth-note">Your booking is saved in the workshop database. You can cancel it any time from My bookings.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+@model CarServices.ViewModels.RegisterVm
+@functions {
+    string err(string key) => ViewData.ModelState.TryGetValue(key, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : "";
+    string bad(string key) => err(key) == "" ? "" : "is-invalid";
+}
+@{
+    ViewData["Title"] = "Create account | Car Services";
+    ViewData["Description"] = "Create a Car Services account to book car maintenance online.";
+    ViewData["BodyClass"] = "inner";
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">Account</p>
+    <h1>Create your account</h1>
+    <p>One account keeps your name, email and mobile ready for every booking.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="auth-card">
+      <div class="panel">
+
+        <ul class="nav nav-pills auth-tabs" id="authTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link active" asp-controller="Account" asp-action="Register">Create account</a>
+          </li>
+        </ul>
+
+        <form asp-controller="Account" asp-action="Register" method="post" novalidate>
+
+          <div class="field mb-3">
+            <label class="form-label" asp-for="FullName">Full name</label>
+            <input class="form-control @bad("FullName")" asp-for="FullName" id="suName" data-check="name" autocomplete="name" placeholder="Your full name">
+            <div class="invalid-feedback @(err("FullName") == "" ? "" : "d-block")">@err("FullName")</div>
+          </div>
+
+          <div class="field mb-3">
+            <label class="form-label" asp-for="Email">Email</label>
+            <input class="form-control @bad("Email")" asp-for="Email" id="suEmail" type="email" data-check="email" autocomplete="email" placeholder="name@@example.com">
+            <div class="invalid-feedback @(err("Email") == "" ? "" : "d-block")">@err("Email")</div>
+          </div>
+
+          <div class="field mb-3">
+            <label class="form-label" asp-for="Phone">Mobile</label>
+            <input class="form-control @bad("Phone")" asp-for="Phone" id="suPhone" type="tel" data-check="phone" autocomplete="tel" placeholder="01xxxxxxxxx">
+            <div class="invalid-feedback @(err("Phone") == "" ? "" : "d-block")">@err("Phone")</div>
+          </div>
+
+          <div class="field mb-3">
+            <label class="form-label" asp-for="Password">Password</label>
+            <input class="form-control @bad("Password")" asp-for="Password" id="suPass" type="password" data-check="pass" autocomplete="new-password" placeholder="At least 6 characters">
+            <div class="invalid-feedback @(err("Password") == "" ? "" : "d-block")">@err("Password")</div>
+          </div>
+
+          <div class="field mb-3">
+            <label class="form-label" asp-for="Confirm">Confirm password</label>
+            <input class="form-control @bad("Confirm")" asp-for="Confirm" id="suConfirm" type="password" data-check="confirm" autocomplete="new-password" placeholder="Repeat the password">
+            <div class="invalid-feedback @(err("Confirm") == "" ? "" : "d-block")">@err("Confirm")</div>
+          </div>
+
+          <button class="btn btn-brand w-100" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-note">The mobile number is what we call to confirm a booking. It is not shown anywhere public.</p>
+      </div>
+
+      <p class="auth-side">Demo project: the account is saved on the server in a SQLite database, and the password is stored hashed, never as plain text.</p>
+    </div>
+  </div>
+</section>

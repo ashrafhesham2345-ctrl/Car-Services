@@ -1,0 +1,182 @@
+@model CarServices.ViewModels.BookingVm
+@functions {
+    string err(string key) => ViewData.ModelState.TryGetValue(key, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : "";
+    string bad(string key) => err(key) == "" ? "" : "is-invalid";
+}
+@{
+    ViewData["Title"] = "Book a service | Car Services";
+    ViewData["Description"] = "Book a car maintenance service or plan online. Choose the service, the date, the time slot and the add-ons, and see the estimated price before you confirm.";
+    ViewData["Active"] = "booking";
+    ViewData["BodyClass"] = "inner";
+
+    bool loggedIn = ViewBag.LoggedIn ?? false;
+    string email = ViewBag.Email ?? "";
+    string phone = ViewBag.Phone ?? "";
+    string today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">Booking</p>
+    <h1>Book your slot</h1>
+    <p>Choose the service, the day and the time. We call you back on the number in your account to confirm.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+
+@if (!loggedIn)
+{
+    <!-- لو مش عامل لوجين -->
+    <div id="loginNotice" class="notice">
+      <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Log in to book</h3>
+      <p>Bookings are saved to your account, so your name, email and mobile come from it and you do not type them again.</p>
+      <a class="btn btn-brand" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Booking">Log in or create an account</a>
+    </div>
+}
+else
+{
+    <!-- الفورم بعد اللوجين -->
+    <div id="bookWrap">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="panel">
+            <h3><span class="step">1</span>Booking details</h3>
+            <div id="who">Booking as @email · @phone</div>
+
+            <form id="bookForm" asp-controller="Booking" asp-action="Create" method="post" novalidate>
+              <div class="row g-3">
+
+                <div class="col-md-6 field">
+                  <label class="form-label" for="bookName">Full name</label>
+                  <input class="form-control @bad("CustomerName")" type="text" id="bookName" asp-for="CustomerName" data-check="name" autocomplete="name">
+                  <div class="invalid-feedback @(err("CustomerName") == "" ? "" : "d-block")">@err("CustomerName")</div>
+                </div>
+
+                <div class="col-md-6 field">
+                  <label class="form-label" for="brand">Car make &amp; model</label>
+                  <input class="form-control @bad("CarBrand")" type="text" id="brand" asp-for="CarBrand" data-check="brand" placeholder="e.g. Toyota Corolla">
+                  <div class="invalid-feedback @(err("CarBrand") == "" ? "" : "d-block")">@err("CarBrand")</div>
+                </div>
+
+                <div class="col-md-4 field">
+                  <label class="form-label" for="year">Year</label>
+                  <input class="form-control @bad("CarYear")" type="number" id="year" asp-for="CarYear" data-check="year" min="1990" max="2026" placeholder="2019">
+                  <div class="invalid-feedback @(err("CarYear") == "" ? "" : "d-block")">@err("CarYear")</div>
+                </div>
+
+                <div class="col-md-8 field">
+                  <label class="form-label" for="svc">Service or plan</label>
+                  <select class="form-select @bad("ItemKey")" id="svc" asp-for="ItemKey" data-check="svc">
+                    <option value="">Choose a service or a plan</option>
+                    <optgroup label="Single services">
+                      @foreach (var s in CarServices.Models.Catalogue.Services)
+                      {
+                        <option value="@s.Key" data-price="@s.Price" data-items="@s.Includes" selected="@(Model.ItemKey == s.Key)">@s.Name · @s.Price.ToString("N0") EGP</option>
+                      }
+                    </optgroup>
+                    <optgroup label="Maintenance plans">
+                      @foreach (var p in CarServices.Models.Catalogue.Plans)
+                      {
+                        <option value="@p.Key" data-price="@p.Price" data-items="@p.Includes" selected="@(Model.ItemKey == p.Key)">@p.Name · @p.Price.ToString("N0") EGP</option>
+                      }
+                    </optgroup>
+                  </select>
+                  <div class="invalid-feedback @(err("ItemKey") == "" ? "" : "d-block")">@err("ItemKey")</div>
+                </div>
+
+                <div class="col-md-6 field">
+                  <label class="form-label" for="date">Date</label>
+                  <input class="form-control @bad("BookingDate")" type="date" id="date" asp-for="BookingDate" asp-format="{0:yyyy-MM-dd}" data-check="date" min="@today">
+                  <div class="invalid-feedback @(err("BookingDate") == "" ? "" : "d-block")">@err("BookingDate")</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label" for="size">Car size</label>
+                  <select class="form-select" id="size" asp-for="CarSize">
+                    @foreach (var size in CarServices.Models.Catalogue.Sizes)
+                    {
+                      <option value="@size.Key" data-factor="@size.Value" selected="@(Model.CarSize == size.Key)">@size.Key</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label" for="slot">Time slot</label>
+                  <select class="form-select" id="slot" asp-for="Slot">
+                    @foreach (var slot in CarServices.Models.Catalogue.Slots)
+                    {
+                      <option value="@slot" selected="@(Model.Slot == slot)">@slot</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label d-block">Add-ons</label>
+                  <div class="row g-2">
+                    <div class="col-md-4">
+                      <label class="extra-box" for="x1">
+                        <input class="extra" type="checkbox" id="x1" asp-for="ExtraPickup" data-v="100" data-n="Home pick-up &amp; drop-off">
+                        <span>Home pick-up &amp; drop-off <b>+100</b></span>
+                      </label>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="extra-box" for="x2">
+                        <input class="extra" type="checkbox" id="x2" asp-for="ExtraWash" data-v="80" data-n="Interior &amp; exterior wash">
+                        <span>Interior &amp; exterior wash <b>+80</b></span>
+                      </label>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="extra-box" for="x3">
+                        <input class="extra" type="checkbox" id="x3" asp-for="ExtraScan" data-v="150" data-n="Computer fault scan">
+                        <span>Computer fault scan <b>+150</b></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 mt-2">
+                  <button class="btn btn-brand btn-lg w-100" type="submit">Confirm booking</button>
+                  <p class="auth-note">We call you on the number in your account to confirm the slot. Nothing is charged online.</p>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <aside class="price-panel">
+            <p class="eyebrow">Your estimate</p>
+            <div id="est"></div>
+            <div id="det"></div>
+            <div id="inc"></div>
+            <div class="pay-chips">
+              <span class="pay-chip">No online payment</span>
+              <span class="pay-chip">Confirmed by phone</span>
+              <span class="pay-chip">Free to cancel</span>
+            </div>
+            <p class="price-note">The price is an estimate before we inspect the car, and parts are charged separately. The 15% opening offer is not applied to this estimate.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+}
+
+  </div>
+</section>
+
+@if (loggedIn)
+{
+<div class="est-bar" id="estBar">
+  <div>
+    <span class="v">Your estimate</span>
+    <span class="n">0 EGP</span>
+  </div>
+  <button class="btn btn-brand" type="button">Go to form</button>
+</div>
+}

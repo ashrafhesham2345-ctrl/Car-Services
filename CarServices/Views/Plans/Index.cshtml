@@ -1,0 +1,110 @@
+@{
+    ViewData["Title"] = "Maintenance plans | Car Services";
+    ViewData["Description"] = "Three maintenance plans: Basic 799, Complete 1,499 and Travel 999 EGP. Choose one and it goes straight into your booking.";
+    ViewData["Active"] = "plans";
+    ViewData["BodyClass"] = "inner";
+}
+
+<header class="page-head">
+  <div class="ph-bg"></div>
+  <div class="ph-veil"></div>
+  <div class="container">
+    <p class="eyebrow">Maintenance plans</p>
+    <h1>Pay once, cover the basics</h1>
+    <p>Three plans for the jobs that come round every few months. Choose one and it goes straight into your booking.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="plan">
+          <h3>Basic</h3>
+          <p class="plan-note">The regular service, done properly.</p>
+          <div class="plan-price">799 <small>EGP</small></div>
+          <ul>
+            <li>Oil &amp; filter change</li>
+            <li>Fluid check</li>
+            <li>Engine wash</li>
+          </ul>
+          <a class="btn btn-outline-brand pick" asp-controller="Booking" asp-action="Index" asp-route-svc="basic">Choose plan</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" style="--d:90ms">
+        <div class="plan featured">
+          <span class="most">Most popular</span>
+          <h3>Complete</h3>
+          <p class="plan-note">Everything in Basic, plus the checks that catch problems early.</p>
+          <div class="plan-price">1,499 <small>EGP</small></div>
+          <ul>
+            <li>Everything in Basic</li>
+            <li>Brake &amp; tire check</li>
+            <li>A/C check</li>
+            <li>60-point report</li>
+          </ul>
+          <a class="btn btn-brand pick" asp-controller="Booking" asp-action="Index" asp-route-svc="complete">Choose plan</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" style="--d:180ms">
+        <div class="plan">
+          <h3>Travel</h3>
+          <p class="plan-note">A check before a long drive.</p>
+          <div class="plan-price">999 <small>EGP</small></div>
+          <ul>
+            <li>Tire check &amp; balancing</li>
+            <li>Battery check</li>
+            <li>Fluid top-up</li>
+          </ul>
+          <a class="btn btn-outline-brand pick" asp-controller="Booking" asp-action="Index" asp-route-svc="travel">Choose plan</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="compare-wrap reveal">
+      <div class="compare-toggle">
+        <button type="button" data-bs-toggle="collapse" data-bs-target="#compareBox" aria-expanded="false" aria-controls="compareBox">
+          Compare the three plans
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="collapse" id="compareBox">
+        <div class="compare-card">
+          <div class="compare-scroll">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th scope="col">What is covered</th>
+                  <th scope="col">Basic</th>
+                  <th scope="col" class="hl">Complete</th>
+                  <th scope="col">Travel</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Plan price</th><td>799 EGP</td><td class="hl">1,499 EGP</td><td>999 EGP</td></tr>
+                <tr><th scope="row">Oil &amp; filter change</th><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td></tr>
+                <tr><th scope="row">Fluid check or top-up</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                <tr><th scope="row">Engine wash</th><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td></tr>
+                <tr><th scope="row">Brake &amp; tire check</th><td class="no">–</td><td class="yes">✓</td><td class="no">–</td></tr>
+                <tr><th scope="row">A/C check</th><td class="no">–</td><td class="yes">✓</td><td class="no">–</td></tr>
+                <tr><th scope="row">60-point report</th><td class="no">–</td><td class="yes">✓</td><td class="no">–</td></tr>
+                <tr><th scope="row">Tire check &amp; balancing</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+                <tr><th scope="row">Battery check</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+      <div class="col-lg-8 text-center">
+        <p class="small text-muted">Plan prices are estimates and do not include parts. If the inspection turns up something that needs parts, we call you with the price before doing any work.</p>
+      </div>
+    </div>
+  </div>
+</section>
